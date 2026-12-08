@@ -70,6 +70,22 @@ User reports multiple identified games fail UK valuation. Distinguish PriceChart
 User authorises previously deferred Flipwise-inspired operations, one-screen acquisition and reduced confirmations. One clear exact game/platform match may auto-load CeX; no edition ambiguity is bypassed. Listings remain local records/recommendations. Unknown costs and return histories are excluded from confirmed profitability. On 2026-10-22 user authorises read-only production eBay listing/order integration and opportunity research; keep it isolated from Sandbox. No marketplace writes or automated purchases requested.
 
 
+## 2026-10-26 — Appearance first
+User approved the design benchmarks and requested separate stages: desktop aesthetic refresh and review, then usability/workflow improvements, then phone testing. First pass changes typography, spacing, surfaces, purple accent, forms, tables and light/dark consistency through visual-refresh.css. Navigation, record model and provider logic stay intact. Stock desk detail previews, new acquisition flow and shared device storage are later work; phone acceptance is deferred. Pre-refresh rollback: retrohq-rollback-before-visual-refresh at 71d45d35a6b627033cdda64abd438c899c5479d0.
+
+
+## 2026-10-26 — Three distinct themes
+User found light cards/navigation hard to separate and requested clearer light SaaS styling, a different sidebar for purple/dark and an optional graphic Retro theme with Easter eggs. Implemented Light (blue-grey workspace, white bordered cards, navy sidebar), Dark (plum surfaces, teal sidebar), Retro (cream, plum, sunset stripes and original SVG landscape/cartridge mascot). Explicit labelled theme selector remembers the existing theme preference. Easter egg is confined to Retro and never reads or changes stock. Research references: Cuphead official site, SquachWatch official emulator, Zoho CRM navigation and HubSpot navigation, Google Material foundations; use original artwork rather than third-party assets. Workflow and phone work remain separate. Rollback before this pass: retrohq-rollback-before-three-themes at aa79e66c77f10c1b18d46064ce09fdcef15bfbbf.
+
+
+## 2026-10-26 — Immersive Retro appearance
+User likes the three themes and requests a more extreme Retro theme across the main workspace. Added a scoped retro-world.css and original retro-workspace.svg: large sunset/racing hero, plum illustrated page header, curved sunset stripes around the work panels, multicolour metric cards, stronger printed panel shadows and teal table headings. All selectors target Retro; Light/Dark and data/provider logic are unchanged. Prior checkpoint d8f0dbfa579528c3adc1eb8c486a903c8833cbe3 preserved at retrohq-rollback-before-retro-world. Workflow and real-phone work remain separate.
+
+
+## 2026-10-26 — Live resale discovery before seller acceptance
+User requests resale to populate independently of previous records; next priorities are real eBay integration testing, then streamlining. Add bounded live Browse starter searches on entering Resale opportunities, up to six deduplicated GBP fixed-price candidates per category, with explicit check times and missing-cost labels. No stock/watchlist prerequisite and no polling. Candidates require exact CeX/completeness/cost review before existing Top10 cash-profit eligibility. Browse market credentials remain separate from seller-account consent. Demo blocks calls; access errors preserve prior session candidates without fabricating deals. Rollback at a93e906 via retrohq-rollback-before-resale-discovery. Earlier unpublished setup-guide wording remains local.
+
+
 ## 2026-10-28 — Shared inventory and production sales
 User authorises eBay-only listings to create inventory and paid eBay orders to enter the normal Sales/receipts/fulfilment/reporting workflows. Inventory remains the shared physical-unit record. Initial historical sales are separate from current available quantity. Exact listing/variation matching, order-line idempotency, explicit owned-stock matching, missing-cost labels and retained return/change review prevent fabricated cost basis or destructive stock inference. First migration protects a browser recovery copy. No eBay writes, new OAuth permissions, shared device storage or billing introduced.
 
@@ -130,3 +146,131 @@ User reports dashboard date buttons do not change figures, and a corrected game 
 Platform tiles combine games and hardware but previously showed only a combined count. Now show current-category game/console breakdowns, prefer the current item platform over older identity metadata, normalise common aliases (including Game Boy colour/color and SNES), and recalculate from available stock every render. Sold/held stock is excluded. Tile navigation opens exact matching games/consoles with an explicit persistent clear-platform control, rather than broad title matching that could include toys/accessories. Stored identity/source metadata is not rewritten by reporting.
 
 Validation:109 Node tests pass, including inclusive boundaries, month/year/leap-day cases, invalid/future dates, category correction, current-platform precedence and sold/held exclusions. Controlled browser acceptance verifies Today/7/30/All totals and counts, stable current stock, console-to-game correction reflected immediately and after reload, exact tile inventory/clear filter, and matching Sales rows/receipts/search periods. No Python/provider/OAuth/CeX changes; full regression CI follows upload. Exact rollback retrohq-rollback-before-period-filter preserved locally and remotely at104d678f54dddc94ffdb4e66d11580c114fa1b51. Prior private operational guide edits remain separate. Operator live acceptance of dashboard corrections remains next.
+
+
+## 2026-10-31 — Redundant GitHub branch cleanup
+User authorised cleaning accumulated backup branches. Audited44 remote heads, current worktree, default branch, open PR47 (test8.3→test8.2) and PR15 (milestone2→main), branch protection and exact ancestry. Before deletion, created and verified a self-contained Git bundle plus original branch-name/SHA map and private local-edits patches. Removed33 redundant ancestor-only branch refs through GitHub UI; retained11, including main, current test8.3, PR bases/heads, latest rollback-before-period-filter and all unique unmerged work. Fresh ls-remote confirmed the exact retained names/SHAs, current HEAD stayedc47bcc5a3d88b2452a5bf7772fc007e3fe46d3b7, both PRs unchanged, staged/working edits preserved. Recovery audit is in the task outputs/branch-cleanup-2026-10-31 folder. No app commit/deployment/Codespace change or runtime tests needed. Future routine rollback should use exact local refs/verified bundles rather than accumulating remote backup branches per edit; retain a recent useful remote fallback and real feature/milestone branches. Do not overwrite historical rollback refs.
+
+## 2026-11-03 — Compact imports and dated HQ Market
+
+User confirms the previous import works and requests collapsible listing information, consistent right-aligned confirmation and real market intelligence. Uploaded f8a30930576ccf03f89b80ba5c3621edf7c0ba4f on retrohq-test-8.3, exact tested tree d5af2a7343cb34442baaef1efcebe4823220d984 verified by fetch. Existing Codespace/private port, CeX, seller OAuth and draft PR47/base retained. Earlier unpublished guide/pointer edits excluded; local staged changes preserved. Local rollback retrohq-local-before-market-insights-20261103 at c47bcc5; no redundant remote rollback branch.
+
+Listing descriptions/photos/specifics are closed by default. One rightmost Confirm item links selected physical units or adds explicitly described new units; remainder/duplicates/Later controls retain existing semantics. HQ Market stores real dated PriceCharting USD and eBay GBP fixed-price keyword-sample readings, with ten starter searches, up to30 tracked items, exact catalogue choice, annual-volume Top10, measured rising/falling, research-only positive-momentum/volume screen and history charts/tables. Snapshots are daily-deduplicated, backed up and source/identity/completeness separated. No historical API data, sold-price evidence, FX conversion or predicted returns invented. No baseline means Building history; old readings/provider errors retained without qualified mover ranking. This is an internal business trial, not licensed market-data redistribution.
+
+Validation:115 Node tests pass;86 Python run,85 pass/one POSIX-only Windows skip. Controlled Edge acceptance passes collapsed details, aligned confirmation, immediate inventory, fixture-history rankings, reload, failed-refresh retention, phone width and demo isolation. Real market credentials were not used locally; live Codespace provider/subscription acceptance remains next. See docs/MARKET_INSIGHTS_TRIAL.md. CI runs41650259133/41650244900 pending at initial upload; append completion after checks. User should pull/restart the existing server and refresh.
+
+## 2026-11-03 — MW3 UK valuation and capture repair
+
+User reproduces missing UK valuation with Call of Duty MW3 Xbox and either catalogue choice; requests working photo/barcode search. Confirmed selected PriceCharting title/platform was not reliably replacing the abbreviated/unknown search intent used by CeX. Fixed effective catalogue intent, retained separate old/new releases, explicitly handled Xbox Smart Delivery and additional software platforms, removed hardware colour inference from game titles and retained resolved barcode identity on grade refresh. Added exact CeX EAN fallback when PriceCharting has no UPC, including a verified shared Smart Delivery identity. Shorthand MW3 with an explicit console no longer rejects the full catalogue title. Live CeX reads verified older Xbox360 record5030917096846 and newer record5030917299780; no user inventory or private credentials accessed.
+
+Added Scan barcode to Acquire/Value and Quick Entry: live rear-camera attempt, barcode photo and typed-digit fallback, local pinned ZXing0.2.1 with checksum/licences, strict GTIN validation, stale-input clearing and automatic market lookup. Photo preparation now compresses adaptively with a browser image-decoding fallback. Camera stops on close/switch; photo still uses existing OpenAI API/no PIN. No Seller OAuth/key/Codespace changes.
+
+Uploaded dbee9599ce36fdfcf560d2a465b46db2cdb19370 on retrohq-test-8.3; exact tested tree cdc4b9dc54056d7cbdf74f5a0195523f41744fdc verified by fetch.117 Node tests pass;93 Python run,92 pass/one Windows POSIX skip; seven focused search tests pass after final changes. Edge controlled-provider acceptance passes both MW3 choices/UK values, actual EAN fixture decoding with shipped ZXing, invalid-code rejection, denied-camera fallback, automatic compressed photo handoff and phone width. Live OpenAI recognition/physical camera focus and permissions require the user's device trial; not claimed as verified. Local rollback retrohq-local-before-search-repair-20261103 at f8a3093 retained, no extra remote backup branch. Previous staged guide and local pointer/continuity edits preserved and excluded. See docs/SEARCH_REPAIR_TRIAL.md. Pull/restart same private-port8006 Codespace, then refresh. CI41667257159/41667245123 checked separately.
+
+## 2026-11-03 — Market application authentication and current HQ data
+
+User confirms production seller import fetches recent listings, while acquisition eBay evidence shows application-token401 and HQ displays empty cards. Resolved separate market credentials path: explicit complete EBAY_MARKET pair remains first; otherwise reuse complete EBAY_LIVE production application keys, before legacy environment-dependent keys. Incomplete overrides/production pairs cannot silently fall back. Rotated secrets invalidate the private application-token cache;401 names the selected setting pair/environment without revealing values or upstream body. No seller OAuth/token-store/RuName/scope/consent changes. Real seller acceptance is user-confirmed; live Browse entitlement/authentication remains to be retried after update.
+
+HQ now has current prices/annual volume/date/sample count table, provider coverage and prominent market errors, with phone-readable stacked rows. Unique exact full-title/platform PriceCharting records can resolve automatically (PAL preferred for unspecified-region research); ambiguous editions/platforms/regions retain explicit choice and existing chosen IDs remain intact. Safe automatic ID adoption records provenance. Old status metadata triggers one upgrade recheck. Rising/falling/investment momentum still requires actual older readings, not synthesized history.
+
+Uploaded9f323a0258896f6b526d21bfc00fc2be19dbdf98 on retrohq-test-8.3, exact tested tree6fe709ed039c0315670dc6832381ad0bd6fff2f4 verified by fetch.119 Node tests pass;101 Python run,100 pass/one Windows POSIX skip. Credential tests reproduced four old failures before repair; all five now pass. Controlled Edge checks pass first current reference/volume, exact-match adoption, deliberate ambiguous selection,401/coverage notice, missing source distinct from baseline, recovered GBP readings, reload/daily dedup, phone layout and unchanged inventory. No live credentials read by agent. See docs/MARKET_ACCESS_TRIAL.md. Local rollback retrohq-local-before-market-access-20261103 atdbee959 retained; existing draft PR47/base/Codespace/private port retained; prior staged guides/local pointers preserved and excluded. GitHub CI completion follows.
+
+## 2026-11-03 — Independent wider market and toy identity
+
+User wants HQ Market to report wider best sellers/valuable items independently of tracked items, then reports WowWee Homersapien/Homer Simpson toy cannot be found through Inventory Identify. Confirmed old dialog consumed only PriceCharting catalogue results. Added eBay UK search/detail reference path for toys and other categories, with suggested model/MPN, manufacturer and valid GTIN from Browse aspects. Games retain selectable catalogue search. Physical confirmation remains mandatory; edits invalidate selected provenance. Same stock ID, purchase/preparation costs, valuation, sale/order, owned SKU/listing and quantity remain; source listing is separate identity provenance. No new stock or toy valuation is inferred from asking prices.
+
+HQ Market now defaults to category-wide overview, with My tracked items separate and existing history preserved; new watchlists are empty until explicit tracking. Official eBay UK BEST_SELLING products and high category asking prices use separate app-token caches (base versus buy.marketing). Buy Marketing entitlement/category coverage can be unavailable; errors/old source times remain explicit, no fabricated rankings. No seller OAuth scopes/consent/callback/RuName/token file change. Optional local PriceCharting licensed price-guide CSV ranks all supplied eligible game/console/accessory records by decimal-USD reference values and annual units, with coverage counts, group/grade filters and medians. Raw CSV stays local; compact guide rankings/category snapshots are backed up. Normal 20-result searches/owned stock are never presented as the whole market. No simulated historical/global movement or investment returns.
+
+Uploaded5bd5a283d0989d40d8f144407b6a4349d2426e55 on retrohq-test-8.3; exact tested tree16a713c61bf8ddddbcbb5899783ce35bed1515b2 verified by fetch.123 Node tests pass;107 Python run,106 pass/one Windows POSIX skip. Six focused overview tests pass; controlled Edge checks pass empty-watchlist overview, real parser guide-wide ranking/opt-in tracking, no inventory mutation, failed-source retention, reload, toy model/brand with same costs/values/owned link, unchecked guard, retained game catalogue, watchlist regression and phone width. Provider data in browser tests is controlled; no actual credentials/private guide accessed. Operator must verify Buy Marketing approval, CSV entitlement and physical toy match. Local rollback retrohq-local-before-overview-and-toys-20261103 at9f323a0 retained; earlier staged operational guides/local pointer/continuity changes excluded and preserved. See docs/WIDER_MARKET_AND_TOYS_TRIAL.md. Pull/restart same Codespace/private port8006, then refresh. GitHub CI result follows.
+
+
+## 2026-11-03 — Safe eBay links and transparent identification searches
+
+Validate exact eBay HTTPS hosts and item identities, then canonicalise listing links and retain variations. Tracking syntax and .com links must not hide legitimate results. Distinguish provider zero results from excluded malformed records. Permit one labelled broader toy query after a genuine zero, never after authentication errors or filtered results. Suggestions require selection and physical confirmation; preserve owned stock, costs, valuation and seller links. Shipped in 44e48f8 on retrohq-test-8.3; private live acceptance pending.
+
+
+## 2026-11-05 — Market evidence and manager corrections
+
+Category listing summaries use a bounded default-order UK sample with the median and middle half, separate from eBay's best-sellers feed. Inventory presents an independent HQ value and the owned eBay asking price as separate figures. Category changes require identity review. Active comparison results remain references. Applying a CeX benchmark requires explicit confirmation in the item workflow.
+
+Manager controls use a short-lived server session and a shared workspace password. Trade-account detail and balance corrections require a reason and append a signed credit delta to the existing browser ledger. Trade-in stock and any credit are saved in the same workspace write.
+
+
+## 2026-11-05 — Inventory identification layout
+
+Use the acquisition search pattern for existing items. Offer one search field, photo/barcode capture, compact selectable matches, grouped identity details and persistent save actions. Use the games catalogue by default for known game categories and recognised console titles, and let the operator change source. Require explicit physical confirmation before writing identity changes.
+
+
+## 2026-11-05 — Rank the catalogue and show the evidence
+
+HQ Market shows distinct products with traceable source links. Use category-specific PriceCharting rankings for price and volume, like-for-like dated guide comparisons for measured movement, and eBay listings for current asks. Keep asking-price distribution secondary. Show source dates and distinguish confirmed market news from what to monitor for resale impact.
+
+
+## 2026-11-05 — Recoverable stock removal and price review
+
+Manager deletion is a recoverable stock removal with a dated reason. Preserve the physical record and history and pause additions for its linked listing variation until restored. Dashboard alerts compare recorded asking prices with independent, usable HQ values for listed stock and direct the operator to review the item.
+
+
+## 2026-11-05 — Resale calculations follow the route
+
+Separate purchase source, sale destination, source evidence and all costs. CeX cash is the CeX exit, CeX retail is the CeX purchase, and eBay or in-store exits need an evidenced sale estimate. Keep ranking thresholds separate from calculated results. Multicart and reproduction wording is excluded from rankings pending separate identity research.
+
+
+## 2026-11-05 — Customer activity and payment are separate
+
+Capture full optional contact/address details on an account with a required name. Associate sales and trade-ins with a customer independently of any credit movement. Show purchases, returns and trade-ins alongside a separate store-credit balance and ledger. Keep the current browser workspace and backup storage model.
+
+
+## 2026-11-05 — One valuation workflow and import confirmation
+
+Use one acquisition/value workflow for new and existing stock. Existing stock saves preserve historical costs and links. eBay specifics may prefill research, and the operator explicitly confirms physical identity. Allow one save for confirmed identity and value or identity alone when price evidence is missing. Keep CeX exact edition and platform checks.
+
+## 2026-11-05 — CeX release checks and in-store till
+
+Exercise a representative set of catalogue shapes in automated checks. Cover platform aliases, misleading nearby titles/platforms, barcode variants, completeness and provider failure. Add each confirmed catalogue mismatch as a reproducible case. A small pre-release live sample should check whether CeX is responding and whether known titles still resolve. Confirm the physical variant before using an ambiguous result. Keep the existing research links and manual UK value option when evidence is missing.
+
+EPOS records one basket per in-store transaction. Use an explicit in-store listing price if available and fall back to the independent HQ value. Let staff confirm cash or card after payment and persist the exact amount due in GBP pence alongside the transaction. Any future card-terminal integration must reconcile the provider payment result against that basket and amount before stock is completed.
+
+## 2026-11-10 — Keep item identity, stock links and price evidence separate
+
+Identify existing item updates the current stock record using checked product information. Linking an imported listing to a physical stock unit is a separate action. eBay active asks should remain visible when catalogue identification or a CeX valuation is pending. Preserve the requirement for a confirmed CeX variant before assigning a benchmark to a dated search with unverified edition.
+
+## 2026-11-10 — Price checks for existing stock
+
+Use Check price from the dashboard, inventory rows and item workspace. Prioritise missing or stale independent prices, including eBay imports that only have an asking price. A price check saves the valuation on the same stock record. Confirm a provider variant when prices differ by edition or contents. Product-detail correction remains available under item editing and is separate from routine price checks. Stock linking stays in the eBay import review.
+
+## 2026-11-10 — Listing condition text in catalogue queries
+
+When boxed or unboxed trails an explicit platform or its format marker, treat it as listing metadata for title matching. Keep the original search text and the separate condition and variant controls. Preserve meaningful title words, platform and edition checks.
+
+## 2026-11-10 — Explicit eBay asking price choice
+
+In Check price, let staff copy a specific live GBP eBay asking price into the proposed value and save it explicitly. Store the chosen source separately from the owned listing and label the result as an asking price. Exclude it from below-market warnings that imply an independent benchmark. Keep the CeX variant choice for provider retail values.
+
+## 2026-11-10 — HQ meters and store margins
+
+Keep the HQ score on its existing 0–100 scale using margin and estimated selling speed. The dashboard is the mean of scorable available stock, and shows coverage. Items with incomplete inputs show no numeric score. Expected stock margin uses current saved values, known purchase and preparation costs and the estimated eBay fee, before postage and packaging. Sales margin uses confirmed profit divided by confirmed revenue across channels for the selected period. Exclude incomplete, estimated and return-review outcomes from confirmed totals and show coverage.
+
+## 2026-11-10 — Scan to a price result
+
+Use a shared result-first screen for photo, barcode, text and imported stock. Put identity, condition-dependent choices and live provider prices above acquisition costs. Let staff correct the search in place and retain the photo. Keep active eBay asks separate from CeX retail and trade prices. Provide an eBay Product Research shortcut for sold evidence. Queue single-item sourcing photos in the current tab, with a bounded queue and explicit stock save. Whole-shelf recognition and automatic sold-data integration are separate future work.
+
+## 2026-11-10 — Acquisition defaults by product category
+
+Product defaults are optional GBP buy price, storage area and shelf for new items. Apply them in Acquire / Value and Quick Capture. A manual field edit takes precedence over category changes. Accept explicit zero and treat blank as unset. Keep negotiated bundle and trade-in amounts, imported stock and existing records separate.
+
+## 2026-11-10 — Price checks preserve partial evidence
+
+Return independent provider outcomes when one lookup fails. Recover an interrupted response on the same card and keep the values and save actions in the existing stock workflow. Allow an exact single CeX title/platform record to supply the stock benchmark while PriceCharting is unavailable or has multiple editions, with explicit selection still required for ambiguous CeX records.
+
+## 2026-11-10 — Fix and test recurring integration problems as a class
+
+For catalogue matching changes, diagnose query parsing, candidate retrieval, match rejection, variant choice and price retrieval separately. Use one platform alias map across query and catalogue parsing. Treat recognisable bundle contents as variants and keep provider records distinct. Uncertain same-platform titles may start a fresh search but cannot apply a price by themselves. Before publishing matching changes, exercise representative positives and negatives spanning clean and imported titles, platforms, variants, barcodes and unsupported products. Use a bounded live sample alongside repeatable fixtures, and record provider failures separately from matching failures.
+
+## 2026-12-08 — Daily-use experience and self-review
+
+The user reports entry, valuation and research remain cumbersome, and requests more critical product judgement and verification before presenting work. Assess changes against complete shop tasks and challenge ideas that add steps or competing actions. Check the rendered desktop and phone experience, count user decisions and interruptions, and exercise ambiguous matches and provider errors. Distinguish code checks, controlled browser tests and real shop acceptance in reports. Current source review found multiple acquisition routes, repeated provider explanations and recovery buttons, and price decisions spread across expandable sections. Use these findings to guide a focused workflow redesign.
+
+## 2026-12-08 — Shared daily buying workflow
+
+User approved implementation after a rendered shop-task audit and reiterated critical self-review. Use one visible search/capture and financial decision screen for new buying, stock price review and trade-in/sourcing/reseller basket items. Keep meaningful edition/contents confirmation. Basket stock and credit commit only at completion; retain drafts across reload and in backups. Reuse explicit channel cost presets, never silently turn unknown costs into zero. Inventory/current dashboard estimates include saved selling costs; historical acquisition estimates and actual sale economics remain distinct. Preparation budgets and actual accumulated preparation use the greater amount for expected profit, avoiding double count. Preserve original lookup text separately from CeX catalogue display labels. See DAILY_WORKFLOW_TRIAL.md for definitions and acceptance evidence. Physical phone and real-provider account acceptance remain required.

@@ -1,7 +1,7 @@
 /* Portable backups; restore is replacement, never a merge of sales ledgers. */
 (function(root){
 'use strict';
-const fields=['items','customers','settings','creditIssued','researchHistory','ebaySync','transactions','liveEbay','opportunities','stockCsv','marketInsights','marketOverview'];
+const fields=['items','customers','settings','creditIssued','researchHistory','ebaySync','transactions','liveEbay','opportunities','stockCsv','marketInsights','marketOverview','buyingBasket'];
 const maxBytes=5*1024*1024;
 const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const fail=message=>{throw Error(message);};
@@ -16,6 +16,11 @@ function validate(state){
   }
  }
  walk(state);
+ if(state.buyingBasket!=null){
+  const b=state.buyingBasket;
+  if(!object(b)||typeof b.id!=='string'||!b.id||!['Trade in','Sourcing Trip','Other Reseller'].includes(b.type)||!Array.isArray(b.items)||b.items.length>250||!['Cash','Store Credit','Mixed'].includes(b.kind))fail('Invalid buying basket.');
+  for(const item of b.items)if(!object(item)||typeof item.title!=='string'||!item.title.trim()||typeof item.buy!=='number'||!Number.isFinite(item.buy)||item.buy<0||item.buy>1000000||!Array.isArray(item.timeline)||item.sale||item.listing)fail('Invalid draft buying item.');
+ }
  const ids=new Set();
  for(const i of state.items){
   if(!object(i)||!Number.isSafeInteger(i.id)||ids.has(i.id)||typeof i.title!=='string'||!i.title.trim()||typeof i.status!=='string'||!Array.isArray(i.timeline)||i.timeline.some(t=>!Array.isArray(t)||t.length<2||t.some(v=>typeof v!=='string')))fail('Invalid or duplicate inventory record.');

@@ -2,6 +2,16 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const B=require('../workspace-backup'),S=require('../sales-sync'),D=require('../demo-sales');
 const sample=()=>D.seed({settings:{offerPct:45,storeCreditBonus:15,greenMargin:45,yellowMargin:30,fees:{eBay:{type:'percent',value:12.8}}}});
 
+test('unfinished buying basket and selling presets survive backup without creating stock or credit',()=>{
+ const state=sample(),count=state.items.length,credit=state.creditIssued;
+ state.settings.sellingCostDefaults={eBay:{feePercent:12.8,feeFixed:0,postage:3,packaging:.5,preparation:0}};
+ state.buyingBasket={id:'draft-1',type:'Trade in',kind:'Store Credit',customerId:'1',cash:'',credit:'',items:[{title:'Draft game',buy:10,processingCosts:0,timeline:[],sale:null,listing:null}]};
+ const restored=B.parse(B.pack(state,'demo'),'demo').state;
+ assert.deepEqual(restored.buyingBasket,state.buyingBasket);assert.deepEqual(restored.settings.sellingCostDefaults,state.settings.sellingCostDefaults);
+ assert.equal(restored.items.length,count);assert.equal(restored.creditIssued,credit);
+ restored.buyingBasket.items[0].buy=-1;assert.throws(()=>B.parse(B.pack(restored,'demo'),'demo'));
+});
+
 test('production sale backup retains its separate duplicate-protection key',()=>{
  const state=sample(),key=JSON.stringify(['ebay','production','LIVE-1','LINE-1']);
  state.items[0].sale={price:80,date:'2026-10-23',productionKey:key};
