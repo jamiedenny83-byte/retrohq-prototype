@@ -1,0 +1,56 @@
+/* Daily buying workspace: search, evidence and an explicit financial decision. */
+.modal:has(.buying-workspace){box-sizing:border-box;width:min(1200px,calc(100vw - 24px));max-width:100%;overflow-x:hidden}
+.buying-workspace [hidden]{display:none!important}
+.buying-workspace{color:var(--hq-ink);min-width:0}
+.buying-workspace h2{margin-bottom:6px}.buying-workspace h3{margin-top:0}
+.buying-workspace>.head{margin:0 0 8px;align-items:center}
+.buying-workspace>.head p{margin:4px 0;font-size:14px}
+.buying-workspace .scan-queue-tools{display:inline-block;margin:4px 0;font-size:13px}
+.buying-workspace .input,.buying-workspace .select{padding:9px 10px;min-height:42px}
+.buying-workspace .buy-search{padding-bottom:10px}
+.buying-workspace .buy-search>label{margin-top:2px}
+.buying-workspace .buy-search .scan-actions{margin:6px 0 0}
+.buying-workspace .buy-search .btn{min-height:42px}
+.buy-decision .decision-panel{margin:6px 0 12px}
+.buy-search{padding:0 0 18px;border-bottom:1px solid var(--hq-line)}
+.buy-search>label,.buy-decision>label{display:block;font-weight:600;margin:12px 0 6px}
+.buy-search .counter-search-row{display:flex;gap:8px}.buy-search .counter-input{flex:1;min-width:0}
+.buy-search .scan-actions{margin:10px 0 4px}.barcode-entry{margin-top:8px}
+.buying-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:20px;align-items:start;margin-top:18px}
+.buying-grid>*{min-width:0}.buying-grid .card{padding:18px;margin:0 0 12px}
+.buy-decision{position:sticky;top:0}.buy-decision>small{display:block;margin:6px 0 14px}
+.buy-decision .decision-panel{grid-template-columns:1fr 1fr;gap:8px}
+.buy-decision .decision-profit{grid-column:1/-1}.buy-decision .decision-profit strong{font-size:28px}
+.buy-decision .decision-panel>p{grid-column:1/-1;margin:4px 0}
+.buy-costs{margin:12px 0}.buy-costs summary{font-weight:600}
+.buy-costs .formgrid{margin:12px 0}.no-extra-costs{text-align:left;min-height:44px}
+.buy-condition .buy-grade-card{padding:10px 0;border:0;margin:0;grid-template-columns:1fr}
+.buy-condition .grade-hint{padding:8px;font-size:13px}.buy-condition .grade-hint span{display:block}
+.buying-workspace .bc-result .cex-variant-list{display:grid;grid-template-columns:1fr;gap:6px}
+.buying-workspace .cex-variant-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:12px}
+.buying-workspace .cex-variant-top small{display:none}
+.buying-workspace .cex-price-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0}
+.buying-workspace .cex-variant-card .cex-price-grid{grid-column:1/-1}
+.buying-workspace .cex-variant-card .cex-price-grid span{padding:5px 8px}
+.buying-workspace .cex-variant-card .cex-select{align-self:center;font-size:13px}
+.buying-workspace .action-required{padding:12px}.buying-workspace .notice p{font-size:14px}
+.buying-workspace #autoSearchStatus{margin:10px 0;font-size:14px}
+.buying-workspace .bc-result-head img{width:48px;height:58px}
+.buying-workspace .bc-result-head h3{font-size:18px}
+.buying-workspace .basket-items{margin-bottom:16px}.basket-items small{display:block}
+.basket-total{font-size:20px;font-weight:700;padding:14px;background:var(--hq-soft);border-radius:10px}
+.buying-draft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.buying-workspace~.modal-actions{position:sticky;bottom:-28px;background:var(--hq-surface);padding:14px 0;margin:14px 0 0;display:flex;flex-wrap:wrap;border-top:1px solid var(--hq-line);z-index:2}
+@media(max-width:760px){
+ .modal:has(.buying-workspace){padding:16px}
+ .buying-workspace>.head p{display:none}
+ .buying-workspace .buy-search>small{font-size:11px;line-height:1.3;display:block}
+ .buying-workspace .buy-search .btn{padding:8px 10px}
+ .buying-workspace .bc-result{padding:12px}
+ .buying-grid{grid-template-columns:1fr;gap:10px}.buy-decision{position:static}
+ .buying-workspace .buy-grade-card{grid-template-columns:1fr}
+ .buying-workspace .head{flex-wrap:wrap}.buying-workspace .head>*{min-width:0}
+ .buying-workspace .cex-variant-card{grid-template-columns:1fr}.buying-workspace .cex-select{width:100%;text-align:center}
+ .buying-workspace .row{flex-wrap:wrap;gap:8px}.basket-items .row>div{flex:1 1 100%}
+ .buying-workspace~.modal-actions{bottom:-20px;gap:7px}.buying-workspace~.modal-actions .btn{min-height:44px;flex:1}
+}
